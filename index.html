@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nanwei Wang</title>
+<meta name="claude:search" content="A compact personal academic homepage for a statistics professor: a sidebar with photo, title, contact and links, beside a dense main column of research interests, publications, teaching, students, service and CV. Journal-style serif headings in white and ultramarine. Also called an academic website, faculty page or researcher profile.">
+<meta name="description" content="Nanwei Wang, Assistant Professor of Statistics at the University of New Brunswick. Graphical models, Bayesian structure learning and statistical genomics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--soft:light-dark(#5a5b64,#a7a9b8);
+--line:light-dark(#e6e7ec,#262838);--tint:light-dark(#f3f4f8,#151728);--acc:light-dark(#1d2bd8,#8d97ff);
+--serif:"Spectral",Georgia,"Times New Roman",serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 var(--sans);overflow-x:clip}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;margin:0}
+p{margin:0 0 10px}
+.page{max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px}
+
+/* sidebar */
+aside{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:36px 0 28px;scrollbar-width:none}
+aside::-webkit-scrollbar{display:none}
+.pic{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:48% 45%;border-radius:14px}
+aside h1{font-size:34px;margin-top:18px}
+.role{margin:8px 0 0;color:var(--soft);font-size:14.5px;line-height:1.45}
+.role b{color:var(--ink);font-weight:600}
+.ct{list-style:none;padding:0;margin:16px 0 0;font-size:14.5px;display:grid;gap:6px}
+.ct li{display:flex;gap:9px;align-items:flex-start}
+.ct svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tags span{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--tint);color:var(--soft)}
+
+/* main */
+main{padding:0 0 48px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:10px 0 0}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--soft);font-size:14px;padding:8px 10px 10px;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav a:hover{text-decoration:none;color:var(--acc)}
+nav a.on{color:var(--acc);border-bottom-color:var(--acc)}
+section{padding:26px 0 6px}
+h2{font-size:24px;margin-bottom:12px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+h2 small{font-family:var(--sans);font-size:13px;color:var(--soft);font-weight:400}
+h3{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--acc);margin:14px 0 6px}
+.intro{font-size:16px;max-width:62em}
+.muted{color:var(--soft)}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 32px}
+.int div{padding:8px 0;border-top:1px solid var(--line)}
+.int b{font-family:var(--serif);font-size:17px;font-weight:500;display:block;line-height:1.3}
+.int span{font-size:14px;color:var(--soft)}
+
+ol.pubs{list-style:none;padding:0;margin:0}
+.pubs li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}
+.pubs .y{color:var(--acc);font-variant-numeric:tabular-nums;font-size:14px;padding-top:1px}
+.pubs .t{font-family:var(--serif);font-size:16.5px;font-weight:500;color:var(--ink)}
+.pubs .a{color:var(--soft)}
+.pubs .a b{color:var(--ink);font-weight:600;white-space:nowrap}
+.pubs i{font-family:var(--serif);font-size:15.5px}
+.lk a{font-size:12.5px;margin-left:8px;padding:1px 7px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.lk a:hover{border-color:var(--acc);text-decoration:none}
+
+.list{list-style:none;padding:0;margin:0;font-size:14.5px}
+.list li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:5px 0;border-top:1px solid var(--line)}
+.list .w{color:var(--soft);font-variant-numeric:tabular-nums}
+.list .d{color:var(--soft)}
+
+.note{margin-top:16px;padding:12px 16px;background:var(--tint);border-radius:10px;font-size:14.5px}
+footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+
+@media(max-width:860px){
+ .page{grid-template-columns:1fr;gap:0;padding:0 16px}
+ aside{position:static;max-height:none;overflow:visible;padding:20px 0 6px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 16px;align-items:start}
+ .pic{aspect-ratio:1/1;border-radius:12px}
+ aside h1{font-size:28px;margin-top:0}
+ .role{margin-top:4px;font-size:14px}
+ .ct{grid-column:1/-1;margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+ .tags{display:none}
+ nav{padding-top:4px}
+ section{padding:20px 0 4px}
+}
+@media(max-width:560px){
+ .grid2{grid-template-columns:1fr}
+ .ct{grid-template-columns:1fr}
+ .pubs li{grid-template-columns:38px minmax(0,1fr);gap:8px}
+ .list li{grid-template-columns:84px minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<aside>
+ <img class="pic" src="assets/hiking.jpg" alt="Nanwei Wang hiking in a cedar forest" width="960" height="960">
+ <div>
+  <h1>Nanwei Wang</h1>
+  <p class="role"><b>Assistant Professor of Statistics</b><br>Dept. of Mathematics and Statistics<br>University of New Brunswick, Fredericton</p>
+ </div>
+ <ul class="ct">
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:nwang3@unb.ca">nwang3@unb.ca</a></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Tilley Hall 408, UNB Fredericton</span></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg><a href="cv/Nanwei_Wang_CV.pdf">Curriculum vitae (PDF)</a></li>
+  <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><a href="https://github.com/wangnanwei">github.com/wangnanwei</a></li>
+ </ul>
+ <div class="tags"><span>Graphical models</span><span>Bayesian structure learning</span><span>Log-linear models</span><span>MCMC</span><span>Statistical genomics</span></div>
+</aside>
+
+<main>
+ <nav aria-label="Sections">
+  <a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#students">Students</a><a href="#service">Service</a><a href="#cv">CV</a>
+ </nav>
+
+ <section id="about">
+  <h2>About</h2>
+  <p class="intro">I am an Assistant Professor in the <a href="https://www.unb.ca/faculty-staff/directory/science-fr-math/wang-nanwei.html">Department of Mathematics and Statistics</a> at the University of New Brunswick (since 2021). I develop statistical learning methods for high-dimensional data, with a focus on graphical models, Bayesian structure learning and applications in genomics.</p>
+  <p class="intro">I received my PhD in Statistics from York University in 2017 under the late Professor Hélène Massam, whose passion for research shaped how I think about statistics. I was then an OICR–CANSSI postdoctoral fellow with Dr. Laurent Briollais at the Lunenfeld-Tanenbaum Research Institute in Toronto, and a postdoctoral researcher with Dr. Piotr Zwiernik at Pompeu Fabra University in Barcelona. <span class="muted">See also <a href="https://blogs.unb.ca/research/2022/06/wang-math-and-cancer.php">“Meet the researcher”</a>, UNB Research, 2022.</span></p>
+  <div class="note"><b>Prospective students:</b> I am looking for undergraduate and graduate students interested in mathematical statistics and its connections to optimization, Bayesian analysis and machine learning.</div>
+ </section>
+
+ <section id="research">
+  <h2>Research</h2>
+  <div class="grid2 int">
+   <div><b>Discrete graphical and log-linear models</b><span>Estimation for hierarchical models, existence of the MLE, faces of marginal polytopes, inference when the MLE does not exist.</span></div>
+   <div><b>Bayesian structure learning</b><span>Scalable birth–death MCMC, model selection consistency in high dimensions, graphs with symmetry constraints.</span></div>
+   <div><b>Covariate-dependent and dynamic networks</b><span>Graphical models that change with covariates, including dynamic Ising and heteroscedastic Gaussian models.</span></div>
+   <div><b>Statistical genomics</b><span>Mixed graphical models for genomic data integration, rare-variant Bayesian variable selection, linear mixed models in GWAS.</span></div>
+  </div>
+  <p class="muted" style="margin-top:10px;font-size:14.5px">Code: <a href="https://github.com/wangnanwei/Birth-death-MCMC-Model-Selection">birth–death MCMC model selection</a> · <a href="https://github.com/wangnanwei/linear-mixed-model-for-GWAS-analysis">linear mixed models for GWAS</a> · <a href="https://github.com/wangnanwei">all repositories</a></p>
+ </section>
+
+ <section id="publications">
+  <h2>Publications <small>Refereed journal articles</small></h2>
+  <ol class="pubs">
+   <li><span class="y">2026</span><div><span class="t">Bayesian model selection consistency for high-dimensional discrete graphical models.</span> <span class="a">L. Roach, H. Massam, <b>N. Wang</b>, X. Gao.</span> <i>Bernoulli</i> 32(1), 226–248.</div></li>
+   <li><span class="y">2025</span><div><span class="t">Bayesian structure learning for graphical models with symmetry constraints.</span> <span class="a">Q. Li, <b>N. Wang</b>, X. Gao, J. Pan.</span> <i>Biometrical Journal</i> 67(6), e70091.</div></li>
+   <li><span class="y">2023</span><div><span class="t">The scalable birth–death MCMC algorithm for mixed graphical model learning with application to genomic data integration.</span> <span class="a"><b>N. Wang</b>, H. Massam, X. Gao, L. Briollais.</span> <i>The Annals of Applied Statistics</i> 17(3), 1958–1983. <span class="lk"><a href="https://projecteuclid.org/journals/annals-of-applied-statistics/volume-17/issue-3/The-scalable-birthdeath-MCMC-algorithm-for-mixed-graphical-model-learning/10.1214/22-AOAS1701.full">Journal</a><a href="https://arxiv.org/pdf/2005.04139">arXiv</a><a href="https://github.com/wangnanwei/Birth-death-MCMC-Model-Selection">Code</a></span></div></li>
+   <li><span class="y">2022</span><div><span class="t">Confidence intervals for discrete log-linear models when MLE does not exist.</span> <span class="a"><b>N. Wang</b>, H. Massam, Q. Li.</span> <i>Statistics &amp; Probability Letters</i> 187, 109532. <span class="lk"><a href="https://arxiv.org/pdf/1803.11240v2">arXiv</a></span></div></li>
+   <li><span class="y">2021</span><div><span class="t">Penalized composite likelihood for colored graphical Gaussian models.</span> <span class="a">Q. Li, X. Sun, <b>N. Wang</b>, X. Gao.</span> <i>Statistical Analysis and Data Mining</i> 14(4), 366–378. <span class="lk"><a href="https://arxiv.org/pdf/2004.01328">arXiv</a></span></div></li>
+   <li><span class="y">2019</span><div><span class="t">Approximating faces of marginal polytopes in discrete hierarchical models.</span> <span class="a"><b>N. Wang</b>, J. Rauh, H. Massam.</span> <i>The Annals of Statistics</i> 47(3), 1203–1233. <span class="lk"><a href="https://www.projecteuclid.org/euclid.aos/1550026834">Journal</a><a href="https://arxiv.org/pdf/1603.04843">arXiv</a></span></div></li>
+   <li><span class="y">2018</span><div><span class="t">Local conditional and marginal approach to parameter estimation in discrete graphical models.</span> <span class="a">H. Massam, <b>N. Wang</b>.</span> <i>Journal of Multivariate Analysis</i> 164, 1–21. <span class="lk"><a href="https://arxiv.org/abs/1504.05434">arXiv</a></span></div></li>
+  </ol>
+  <div class="grid2" style="margin-top:4px">
+   <div>
+    <h3>Submitted</h3>
+    <ol class="pubs">
+     <li><span class="y">2026</span><div><span class="t">High-dimensional covariate-dependent discrete graphical models and dynamic Ising models.</span> <span class="a">L. Roach, Q. Li, <b>N. Wang</b>, X. Gao.</span> Submitted to <i>JMLR</i>.</div></li>
+     <li><span class="y">2026</span><div><span class="t">Improving gene-based analysis of rare variants through Bayesian variable selection.</span> <span class="a">J. Xu, <b>N. Wang</b>, L. Briollais.</span> Submitted to <i>Stat. Methods Med. Res.</i></div></li>
+    </ol>
+   </div>
+   <div>
+    <h3>Proceedings and thesis</h3>
+    <ol class="pubs">
+     <li><span class="y">2017</span><div><span class="t">Maximum likelihood estimate in discrete hierarchical log-linear models.</span> PhD thesis, York University.</div></li>
+     <li><span class="y">2014</span><div><span class="t">Distributed parameter estimation of discrete hierarchical models via marginal likelihoods.</span> <span class="a">H. Massam, <b>N. Wang</b>.</span> <i>AISTATS</i>, Reykjavik. <span class="lk"><a href="https://arxiv.org/pdf/1310.5666">arXiv</a></span></div></li>
+    </ol>
+   </div>
+  </div>
+  <h3>Invited talks</h3>
+  <ul class="list">
+   <li><span class="w">2026</span><span>Covariate-dependent discrete graphical models and dynamic Ising models <span class="d">· ICSA Canada Chapter, Montreal</span></span></li>
+   <li><span class="w">2026</span><span>Covariate-dependent heteroscedastic Gaussian graphical models for brain connectivity <span class="d">· 4th Joint Conference on Statistics and Data Science, Guiyang</span></span></li>
+   <li><span class="w">2025</span><span>The scalable birth–death MCMC algorithm for mixed graphical models <span class="d">· ICSA 2025 China Conference, BNU Zhuhai</span></span></li>
+  </ul>
+ </section>
+
+ <section id="teaching">
+  <h2>Teaching <small>University of New Brunswick</small></h2>
+  <ul class="list">
+   <li><span class="w">Fall 2026</span><span><b>STAT 4053/6053</b> Regression Analysis</span></li>
+   <li><span class="w">Winter 2026</span><span><b>STAT 4073/6073</b> Categorical Data Analysis</span></li>
+   <li><span class="w">Fall 2025</span><span><b>STAT 1001</b> Introduction to Data Science with R · <b>STAT 3373/6473</b> Elementary Experimental Design</span></li>
+   <li><span class="w">Fall 2023</span><span><b>STAT 4083/6083</b> Multivariate Methods for Statistical Learning</span></li>
+   <li><span class="w">Winter 2023</span><span><b>STAT 4073/6073</b> Categorical Data Analysis · <b>STAT 1001</b> Introduction to Data Science with R</span></li>
+   <li><span class="w">Winter 2022</span><span><b>STAT 4443</b> Time Series Analysis and Applications</span></li>
+  </ul>
+ </section>
+
+ <div class="grid2">
+  <section id="students">
+   <h2>Students</h2>
+   <ul class="list">
+    <li><span class="w">PhD</span><span><b>Li Xi</b> <span class="d">· co-supervised with S. Magalhaes</span></span></li>
+    <li><span class="w">MSc</span><span><b>James Maas</b> <span class="d">· co-supervised with M. T. Hasan</span></span></li>
+    <li><span class="w">MSc</span><span><b>Naghmeh Shaker</b></span></li>
+   </ul>
+   <h3>Thesis committees</h3>
+   <ul class="list">
+    <li><span class="w">2023</span><span>L. Roach, PhD, York <span class="d">· external examiner</span></span></li>
+    <li><span class="w">2022</span><span>E. Braden, MSc Physics, UNB <span class="d">· external examiner</span></span></li>
+    <li><span class="w">2021</span><span>C. Huang, MSc, UNB <span class="d">· examining chair</span></span></li>
+   </ul>
+  </section>
+  <section id="service">
+   <h2>Service</h2>
+   <ul class="list">
+    <li><span class="w">Referee</span><span>Bayesian Analysis, Canadian J. Statistics, CSDA, J. Applied Statistics, J. Multivariate Analysis</span></li>
+    <li><span class="w">2023</span><span>Local organizer and scientific committee, CAIMS/SCMAI Annual Meeting, NB</span></li>
+    <li><span class="w">2025–26</span><span>Timetable committee</span></li>
+    <li><span class="w">2022–26</span><span>Putnam and Science Atlantic; NB Math Competition (2024–25); CMS Math Camp (2022–23)</span></li>
+   </ul>
+  </section>
+ </div>
+
+ <section id="cv">
+  <h2>CV <small><a href="cv/Nanwei_Wang_CV.pdf">Full PDF</a></small></h2>
+  <div class="grid2">
+   <div>
+    <h3>Positions</h3>
+    <ul class="list">
+     <li><span class="w">2021–</span><span>Assistant Professor, UNB Fredericton</span></li>
+     <li><span class="w">2019–20</span><span>Postdoc, Pompeu Fabra University, Barcelona</span></li>
+     <li><span class="w">2017–19</span><span>Postdoc, Lunenfeld-Tanenbaum Research Institute, Toronto</span></li>
+     <li><span class="w">2017</span><span>Short-term scholar, Carnegie Mellon University</span></li>
+     <li><span class="w">2013</span><span>Visiting scholar, SAMSI, Duke University</span></li>
+    </ul>
+   </div>
+   <div>
+    <h3>Education</h3>
+    <ul class="list">
+     <li><span class="w">2017</span><span>PhD Statistics, York University</span></li>
+     <li><span class="w">2013</span><span>MA Statistics, York University</span></li>
+     <li><span class="w">2011</span><span>BSc Mathematics, Xi'an Jiaotong University</span></li>
+    </ul>
+    <h3>Grants and fellowships</h3>
+    <ul class="list">
+     <li><span class="w">2021–23</span><span>NBIF research grant</span></li>
+     <li><span class="w">2019–20</span><span>Postdoctoral fellowship, Pompeu Fabra University</span></li>
+     <li><span class="w">2017–19</span><span>OICR–CANSSI Biostatistics Postdoctoral Fellowship</span></li>
+    </ul>
+   </div>
+  </div>
+  <footer>© 2026 Nanwei Wang · Dept. of Mathematics and Statistics, University of New Brunswick, P.O. Box 4400, Fredericton, NB E3B 5A3, Canada</footer>
+ </section>
+</main>
+</div>
+
+<script>
+{
+ const links=[...document.querySelectorAll('nav a')];
+ const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+ const spy=new IntersectionObserver(es=>{
+  for(const e of es){ if(e.isIntersecting){ const a=map.get(e.target.id); if(a){ links.forEach(l=>l.classList.remove('on')); a.classList.add('on'); } } }
+ },{rootMargin:'-20% 0px -70% 0px'});
+ document.querySelectorAll('section[id]').forEach(s=>spy.observe(s));
+}
+</script>
+</body>
+</html>
